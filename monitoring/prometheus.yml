@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'attendance-backend'
+    static_configs:
+      - targets: ['backend:3000']
+    metrics_path: '/api/v1/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'attendance-worker'
+    static_configs:
+      - targets: ['worker:3000']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
